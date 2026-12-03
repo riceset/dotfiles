@@ -1,0 +1,7 @@
+# Atuin: searchable shell history (Ctrl-R / Up arrow).
+# History stays local; nothing syncs unless you run `atuin login`.
+# Docs: https://docs.atuin.sh/configuration/config/
+style = "compact"
+inline_height = 20
+filter_mode_shell_up_key_binding = "directory"
+update_check = false

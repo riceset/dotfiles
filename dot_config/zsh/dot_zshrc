@@ -19,5 +19,11 @@ command -v mise >/dev/null && eval "$(mise activate zsh)"
 # Smarter cd (`z <dir>`)
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
+# Fuzzy finder keys: Ctrl-T (files), Alt-C (cd)
+command -v fzf >/dev/null && source <(fzf --zsh)
+
+# Searchable history on Ctrl-R / Up arrow (after fzf, so Atuin owns Ctrl-R)
+command -v atuin >/dev/null && eval "$(atuin init zsh)"
+
 # Local secrets, not tracked in git
 [ -f "$HOME/.secrets_env" ] && source "$HOME/.secrets_env"

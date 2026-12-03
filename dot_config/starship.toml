@@ -1,0 +1,20 @@
+# Starship prompt: kept minimal, close to the old "$ " prompt.
+# Docs: https://starship.rs/config/
+add_newline = false
+format = "$directory$git_branch$git_status$character"
+
+[directory]
+truncation_length = 3
+style = "blue"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "purple"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "red"
+
+[character]
+success_symbol = "[\\$](white)"
+error_symbol = "[\\$](red)"
