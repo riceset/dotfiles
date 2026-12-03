@@ -8,15 +8,16 @@ source "$ZDOTDIR/functions.zsh"
 
 add_plugin "zsh-users/zsh-syntax-highlighting"
 
-add_file "aliases.zsh"
 add_file "exports.zsh"
+add_file "aliases.zsh"
 add_file "prompt.zsh"
 add_file "tabcomp.zsh"
 
-source ~/.z.sh
+# Language versions (node, python, go, rust, ...)
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# Smarter cd (`z <dir>`)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
+# Local secrets, not tracked in git
 [ -f "$HOME/.secrets_env" ] && source "$HOME/.secrets_env"

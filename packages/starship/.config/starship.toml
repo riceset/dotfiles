@@ -15,7 +15,7 @@ symbol = " "
 
 [username]
 style_user = "italic yellow"
-format = "[riceset]($style) at "
+format = "[$user]($style) at "
 show_always = true
 
 [directory]

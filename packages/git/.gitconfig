@@ -7,18 +7,15 @@
 	process = git-lfs filter-process
 	required = true
 [core]
-	excludesfile = /Users/riceset/.gitignore_global
 	editor = nvim
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
-[commit]
-	template = /Users/riceset/.stCommitMsg
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictstyle = zdiff3
 [credential]
 	helper = osxkeychain
-
 [init]
 	defaultBranch = main
