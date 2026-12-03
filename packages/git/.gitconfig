@@ -1,6 +1,6 @@
 [user]
 	name = komeno
-	email = tkomeno@student.42tokyo.jp
+	email = komeno@riceset.com
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
