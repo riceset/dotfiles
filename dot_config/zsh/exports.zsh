@@ -15,6 +15,9 @@ if [[ "$TERM_PROGRAM" == claude-desktop ]]; then
   export YAZI_CONFIG_HOME="$HOME/.config/yazi-plain"
 fi
 
+# eza: two spaces after icons (Nerd icons are drawn wide and cover a single space)
+export EZA_ICON_SPACING=2
+
 # Editor
 export VISUAL=nvim
 export EDITOR=nvim
