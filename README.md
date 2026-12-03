@@ -66,6 +66,15 @@ brew install --cask libracoder/kiri/kiri
 docker run --rm alpine echo hello   # ✅ check it works
 ```
 
+🙈 Skip the `~/Kiri` folder (a read-only Finder view of container files):
+
+```sh
+P=~/Library/LaunchAgents/dev.kiri.daemon.plist
+/usr/libexec/PlistBuddy -c 'Add :EnvironmentVariables dict' -c 'Add :EnvironmentVariables:KIRI_NO_FINDER string 1' $P
+launchctl bootout gui/$(id -u)/dev.kiri.daemon; launchctl bootstrap gui/$(id -u) $P
+rmdir ~/Kiri
+```
+
 > [!NOTE]
 > Use the cask, not the `libracoder/kiri/kiri` formula: the formula fails to install on 0.3.0.
 > `--no-profiles` keeps Kiri out of the zsh config; `exports.zsh` already puts `~/.kiri/bin` on `PATH`.
