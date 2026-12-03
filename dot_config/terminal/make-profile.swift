@@ -9,9 +9,9 @@ func color(_ hex: String) -> Data {
   return try! NSKeyedArchiver.archivedData(withRootObject: c, requiringSecureCoding: false)
 }
 guard let font = NSFont(name: "MapleMono-NF-Regular", size: 13) else { fatalError("Maple Mono NF not found") }
-let ansi = ["Black": "#06080a", "Red": "#ee6d85", "Green": "#95c561", "Yellow": "#d7a65f",
+let ansi = ["Black": "#5a5d73", "Red": "#ee6d85", "Green": "#95c561", "Yellow": "#d7a65f",
             "Blue": "#7199ee", "Magenta": "#a485dd", "Cyan": "#38a89d", "White": "#a0a8cd"]
-let bright = ["Black": "#212234", "Red": "#ee6d85", "Green": "#95c561", "Yellow": "#d7a65f",
+let bright = ["Black": "#7a7f9a", "Red": "#ee6d85", "Green": "#95c561", "Yellow": "#d7a65f",
               "Blue": "#7199ee", "Magenta": "#a485dd", "Cyan": "#38a89d", "White": "#a0a8cd"]
 var p: [String: Any] = [
   "name": "riceset", "type": "Window Settings", "ProfileCurrentVersion": 2.07,

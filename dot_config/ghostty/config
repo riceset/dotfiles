@@ -9,7 +9,7 @@ foreground = #a0a8cd
 cursor-color = #a0a8cd
 selection-background = #a0a8cd
 selection-foreground = #11121d
-palette = 0=#06080a
+palette = 0=#5a5d73
 palette = 1=#ee6d85
 palette = 2=#95c561
 palette = 3=#d7a65f
@@ -17,7 +17,7 @@ palette = 4=#7199ee
 palette = 5=#a485dd
 palette = 6=#38a89d
 palette = 7=#a0a8cd
-palette = 8=#212234
+palette = 8=#7a7f9a
 palette = 9=#ee6d85
 palette = 10=#95c561
 palette = 11=#d7a65f
