@@ -39,7 +39,7 @@ File names in the repo use chezmoi's naming: `dot_` becomes a leading `.`.
 ```sh
 brew install chezmoi git git-lfs gh mise neovim tmux \
   eza bat fd ripgrep fzf zoxide yazi btop git-delta jq atuin starship
-brew install --cask ghostty font-maple-mono-nf
+brew install --cask font-maple-mono-nf
 ```
 
 **3. 🏠 Dotfiles**
@@ -97,15 +97,15 @@ I use **[Maple Mono NF](https://font.subf.dev)** everywhere: a rounded coding fo
 brew install --cask font-maple-mono-nf
 ```
 
-Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono NF"`).
+Terminal.app uses it through the `riceset` profile (see below).
 
 🙈 The Claude desktop app's terminal has a fixed font and can't draw Nerd icons, so there
 `NO_NERD_FONT=1` is set (see `exports.zsh`) and eza, yazi and Neovim switch to plain text.
 
 ## 🖥️ Terminal.app
 
-The `riceset` profile gives macOS's built-in Terminal the same look as Ghostty: a warm dark grey
-(`#2b2a26`) background, the same colors, Maple Mono NF and an empty window title.
+The `riceset` profile sets up macOS's built-in Terminal: a warm dark grey
+(`#2b2a26`) background, a soft color palette, Maple Mono NF and an empty window title.
 
 ```sh
 open ~/.config/terminal/riceset.terminal   # import it (opens one window)
@@ -148,7 +148,6 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | 🐢 [Atuin](https://github.com/atuinsh/atuin) | shell history | Search history with `Ctrl-R` (stays local) |
 | ⭐ [Starship](https://starship.rs) | shell prompt | Minimal prompt: folder, git branch, `$` |
 | 🗂️ [yazi](https://github.com/sxyazi/yazi) | ranger | Terminal file manager (`y`) |
-| 👻 [Ghostty](https://ghostty.org) | iTerm2 | Terminal app |
 | 🔤 [Maple Mono NF](https://font.subf.dev) | — | Font with ligatures, cursive italics and Nerd icons |
 | 🐳 [Kiri](https://github.com/libracoder/kiri) | Docker Desktop | Small, fast containers |
 | 🧪 [mise](https://mise.jdx.dev) | nvm, pyenv… | One tool for language versions |
@@ -164,7 +163,6 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | 🪟 tmux | `~/.config/tmux/` |
 | 🌿 git | `~/.gitconfig` |
 | 🐙 gh | `~/.config/gh/config.yml` |
-| 👻 Ghostty | `~/.config/ghostty/config` |
 | 🖥️ Terminal.app | `~/.config/terminal/riceset.terminal` |
 | 🗂️ yazi | `~/.config/yazi/` |
 | 🧪 mise | `~/.config/mise/config.toml` |
