@@ -1,10 +1,13 @@
 alias vi=nvim
 
 # Modern replacements
-alias ls='eza --icons=auto'
-alias ll='eza -l --icons=auto --git'
-alias la='eza -la --icons=auto --git'
-alias tree='eza --tree --icons=auto'
+# Nerd Font icons, except in the Claude desktop app's terminal (it can't draw them)
+if [[ "$TERM_PROGRAM" == claude-desktop ]]; then _icons=never; else _icons=auto; fi
+alias ls="eza --icons=$_icons"
+alias ll="eza -l --icons=$_icons --git"
+alias la="eza -la --icons=$_icons --git"
+alias tree="eza --tree --icons=$_icons"
+unset _icons
 alias cat='bat --paging=never'
 alias top='btop'
 
