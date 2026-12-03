@@ -111,6 +111,7 @@ The `riceset` profile gives macOS's built-in Terminal the same look as Ghostty: 
 open ~/.config/terminal/riceset.terminal   # import it (opens one window)
 osascript -e 'tell application "Terminal" to set default settings to settings set "riceset"' \
           -e 'tell application "Terminal" to set startup settings to settings set "riceset"'
+defaults write com.apple.Terminal ShowLineMarks -bool false   # no [ ] marks beside prompts
 ```
 
 To change it, edit `make-profile.swift` and rebuild the profile:
