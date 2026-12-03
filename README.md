@@ -30,7 +30,7 @@ brew install --cask ghostty font-jetbrains-mono-nerd-font
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | `grep` |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | `cd` / z |
 | [yazi](https://github.com/sxyazi/yazi) | ranger |
-| [btop](https://github.com/aristocratic1/btop) | htop |
+| [btop](https://github.com/aristocratos/btop) | htop |
 | [delta](https://github.com/dandavison/delta) | git's diff pager |
 | [Ghostty](https://ghostty.org) | kitty / iTerm2 |
 
