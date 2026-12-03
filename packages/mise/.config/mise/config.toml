@@ -1,0 +1,11 @@
+# Global language/tool versions. Run `mise install` after stowing.
+# Per-project versions go in a mise.toml (or .tool-versions / .nvmrc) in the project.
+[tools]
+node = "lts"
+python = "latest"
+go = "latest"
+rust = "latest"
+
+[settings]
+# Pick up versions from .nvmrc, .python-version, etc. in projects
+idiomatic_version_file_enable_tools = ["node", "python", "go", "rust"]

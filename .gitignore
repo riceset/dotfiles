@@ -1,14 +1,11 @@
-packages/nvim/.config/nvim/plugged
-packages/zsh/.config/zsh/.zsh_history
-packages/zsh/.config/zsh/plugins
-packages/zsh/.config/zsh/.zcompdump
-packages/ranger/.config/ranger/plugins
-packages/kitty/.config/kitty/kitty-themes
-packages/zsh/.config/zsh/.zsh_sessions/
-
 **/.DS_Store
 
-# GitHub Copilot — contains live OAuth tokens
-packages/github-copilot/.config/github-copilot/apps.json
-packages/github-copilot/.config/github-copilot/copilot-xcode.db
-packages/github-copilot/.config/github-copilot/xcode/
+# zsh state
+packages/zsh/.config/zsh/.zsh_history
+packages/zsh/.config/zsh/.zsh_sessions/
+packages/zsh/.config/zsh/.zcompdump*
+packages/zsh/.config/zsh/.zcompcache/
+packages/zsh/.config/zsh/plugins
+
+# gh writes auth state here
+packages/gh/.config/gh/hosts.yml
