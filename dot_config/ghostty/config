@@ -1,6 +1,7 @@
-# Font
-font-family = JetBrainsMono Nerd Font
+# Font: Maple Mono NF (ligatures, cursive italics, Nerd Font icons)
+font-family = "Maple Mono NF"
 font-size = 13
+font-feature = calt
 
 # Colors
 background = #000000

@@ -1,11 +1,1 @@
 **/.DS_Store
-
-# zsh state
-packages/zsh/.config/zsh/.zsh_history
-packages/zsh/.config/zsh/.zsh_sessions/
-packages/zsh/.config/zsh/.zcompdump*
-packages/zsh/.config/zsh/.zcompcache/
-packages/zsh/.config/zsh/plugins
-
-# gh writes auth state here
-packages/gh/.config/gh/hosts.yml
