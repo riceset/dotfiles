@@ -1,8 +1,8 @@
 alias vi=nvim
 
 # Modern replacements
-# Nerd Font icons, except in the Claude desktop app's terminal (it can't draw them)
-if [[ "$TERM_PROGRAM" == claude-desktop ]]; then _icons=never; else _icons=auto; fi
+# Nerd Font icons, unless the terminal can't draw them (see exports.zsh)
+if [[ -n "$NO_NERD_FONT" ]]; then _icons=never; else _icons=auto; fi
 alias ls="eza --icons=$_icons"
 alias ll="eza -l --icons=$_icons --git"
 alias la="eza -la --icons=$_icons --git"

@@ -99,6 +99,9 @@ brew install --cask font-maple-mono-nf
 
 Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono NF"`).
 
+🙈 The Claude desktop app's terminal has a fixed font and can't draw Nerd icons, so there
+`NO_NERD_FONT=1` is set (see `exports.zsh`) and eza, yazi and Neovim switch to plain text.
+
 ## ✏️ Everyday use
 
 | I want to… | Run |

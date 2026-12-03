@@ -27,7 +27,7 @@ return {
   },
 
   -- ícones
-  { "nvim-tree/nvim-web-devicons", opts = {} },
+  { "nvim-tree/nvim-web-devicons", opts = {}, cond = vim.g.have_nerd_font },
 
   -- aparência
   { lazy = false, "xiyaowong/transparent.nvim" },
@@ -37,7 +37,14 @@ return {
   {
     "nvim-tree/nvim-tree.lua",
     cmd = { "NvimTreeToggle", "NvimTreeFocus" },
-    opts = {},
+    opts = vim.g.have_nerd_font and {} or {
+      renderer = {
+        icons = {
+          show = { file = false, folder = false, git = false, modified = false, diagnostics = false, bookmarks = false },
+          glyphs = { folder = { arrow_closed = "+", arrow_open = "-" } },
+        },
+      },
+    },
   },
 
   -- syntax highlight

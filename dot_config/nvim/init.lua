@@ -1,3 +1,6 @@
+-- Nerd Font icons, unless the terminal can't draw them (NO_NERD_FONT, see exports.zsh)
+vim.g.have_nerd_font = vim.env.NO_NERD_FONT == nil
+
 require "options"
 require "mappings"
 require "commands"

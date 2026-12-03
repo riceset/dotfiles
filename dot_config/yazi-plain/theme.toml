@@ -1,0 +1,35 @@
+# yazi without Nerd Font glyphs, for terminals that can't draw them.
+# Used through YAZI_CONFIG_HOME when NO_NERD_FONT is set (see exports.zsh).
+
+# Rounded Powerline edges become plain spaces
+[tabs]
+sep_inner = { open = " ", close = " " }
+sep_outer = { open = " ", close = " " }
+
+[indicator]
+padding = { open = " ", close = " " }
+
+[status]
+sep_left  = { open = " ", close = " " }
+sep_right = { open = " ", close = " " }
+
+[which]
+separator = " - "
+
+[notify]
+icon_info  = "i"
+icon_warn  = "!"
+icon_error = "x"
+
+[cmp]
+icon_file    = ""
+icon_folder  = "/"
+icon_command = ">"
+
+# No file or folder icons
+[icon]
+globs = []
+dirs  = []
+files = []
+exts  = []
+conds = []
