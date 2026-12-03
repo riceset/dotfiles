@@ -39,7 +39,7 @@ File names in the repo use chezmoi's naming: `dot_` becomes a leading `.`.
 ```sh
 brew install chezmoi git git-lfs gh mise neovim tmux \
   eza bat fd ripgrep fzf zoxide yazi btop git-delta jq atuin starship
-brew install --cask ghostty font-jetbrains-mono-nerd-font
+brew install --cask ghostty font-maple-mono-nf
 ```
 
 **3. 🏠 Dotfiles**
@@ -104,6 +104,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 | ⭐ [Starship](https://starship.rs) | shell prompt | Minimal prompt: folder, git branch, `$` |
 | 🗂️ [yazi](https://github.com/sxyazi/yazi) | ranger | Terminal file manager (`y`) |
 | 👻 [Ghostty](https://ghostty.org) | iTerm2 | Terminal app |
+| 🔤 [Maple Mono NF](https://font.subf.dev) | — | Font with ligatures, cursive italics and Nerd icons |
 | 🐳 [Kiri](https://github.com/libracoder/kiri) | Docker Desktop | Small, fast containers |
 | 🧪 [mise](https://mise.jdx.dev) | nvm, pyenv… | One tool for language versions |
 
