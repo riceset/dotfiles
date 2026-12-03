@@ -20,8 +20,8 @@ var p: [String: Any] = [
   "Font": try! NSKeyedArchiver.archivedData(withRootObject: font, requiringSecureCoding: false),
   "FontAntialias": true, "UseBoldFonts": true, "UseBrightBold": false,
   "columnCount": 120, "rowCount": 30, "CursorType": 0, "CursorBlink": false,
-  // Title: only the shell's title ("riceset@MacBook", set in prompt.zsh)
-  "WindowTitle": "riceset@MacBook",
+  // Title: a single space looks blank (an empty title makes Terminal show "Terminal")
+  "WindowTitle": " ",
   "ShowRepresentedURLInTitle": false, "ShowRepresentedURLPathInTitle": false,
   "ShowActiveProcessInTitle": false, "ShowActiveProcessArgumentsInTitle": false,
   "ShowShellCommandInTitle": false, "ShowDimensionsInTitle": false, "ShowTTYNameInTitle": false,
