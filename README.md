@@ -104,8 +104,8 @@ Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono 
 
 ## 🖥️ Terminal.app
 
-The `riceset` profile gives macOS's built-in Terminal the same look as Ghostty: a black
-background, the same colors, Maple Mono NF and a window title of just `user@computer`.
+The `riceset` profile gives macOS's built-in Terminal the same look as Ghostty: a warm dark grey
+(`#2b2a26`) background, the same colors, Maple Mono NF and a window title of just `user@computer`.
 
 ```sh
 open ~/.config/terminal/riceset.terminal   # import it (opens one window)

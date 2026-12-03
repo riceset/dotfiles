@@ -1,4 +1,4 @@
-// Builds riceset.terminal: a Terminal.app profile matching the Ghostty theme.
+// Builds riceset.terminal: a Terminal.app profile with the Ghostty colors on a #2b2a26 background.
 import AppKit
 func color(_ hex: String) -> Data {
   let v = UInt32(hex.dropFirst(), radix: 16)!
@@ -13,13 +13,13 @@ let bright = ["Black": "#212234", "Red": "#ee6d85", "Green": "#95c561", "Yellow"
               "Blue": "#7199ee", "Magenta": "#a485dd", "Cyan": "#38a89d", "White": "#a0a8cd"]
 var p: [String: Any] = [
   "name": "riceset", "type": "Window Settings", "ProfileCurrentVersion": 2.07,
-  "BackgroundColor": color("#000000"), "TextColor": color("#a0a8cd"), "TextBoldColor": color("#a0a8cd"),
+  "BackgroundColor": color("#2b2a26"), "TextColor": color("#a0a8cd"), "TextBoldColor": color("#a0a8cd"),
   "CursorColor": color("#a0a8cd"), "SelectionColor": color("#3a3d55"),
   "Font": try! NSKeyedArchiver.archivedData(withRootObject: font, requiringSecureCoding: false),
   "FontAntialias": true, "UseBoldFonts": true, "UseBrightBold": false,
   "columnCount": 120, "rowCount": 30, "CursorType": 0, "CursorBlink": false,
-  // Title: only the shell's title ("riceset@DeLorean", set in prompt.zsh)
-  "WindowTitle": "riceset@DeLorean",
+  // Title: only the shell's title ("riceset@MacBook", set in prompt.zsh)
+  "WindowTitle": "riceset@MacBook",
   "ShowRepresentedURLInTitle": false, "ShowRepresentedURLPathInTitle": false,
   "ShowActiveProcessInTitle": false, "ShowActiveProcessArgumentsInTitle": false,
   "ShowShellCommandInTitle": false, "ShowDimensionsInTitle": false, "ShowTTYNameInTitle": false,
