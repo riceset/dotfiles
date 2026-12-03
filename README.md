@@ -76,6 +76,20 @@ docker run --rm alpine echo hello   # ✅ check it works
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
+## 🔤 Font
+
+I use **[Maple Mono NF](https://font.subf.dev)** everywhere: a rounded coding font with
+
+- 🔗 **ligatures**: `=>` `->` `!=` `===` `<=` turn into single symbols
+- ✍️ **cursive italics** for comments and italic text
+- 🧩 **Nerd Font icons** built in (eza, Starship, Neovim)
+
+```sh
+brew install --cask font-maple-mono-nf
+```
+
+Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono NF"`).
+
 ## ✏️ Everyday use
 
 | I want to… | Run |
