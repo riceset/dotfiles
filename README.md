@@ -17,7 +17,7 @@
 ### 2. CLI tools and apps
 
 ```sh
-brew install stow git git-lfs gh mise neovim tmux starship \
+brew install stow git git-lfs gh mise neovim tmux \
   eza bat fd ripgrep fzf zoxide yazi btop git-delta jq
 brew install --cask ghostty font-jetbrains-mono-nerd-font
 ```
@@ -71,7 +71,6 @@ curl -fsSL https://claude.ai/install.sh | bash
 | `git` | `~/.gitconfig` |
 | `gh` | `~/.config/gh/config.yml` |
 | `ghostty` | `~/.config/ghostty/config` |
-| `starship` | `~/.config/starship.toml` |
 | `yazi` | `~/.config/yazi/` |
 | `mise` | `~/.config/mise/config.toml` |
 
