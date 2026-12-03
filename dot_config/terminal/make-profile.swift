@@ -1,5 +1,7 @@
 // Builds riceset.terminal: a Terminal.app profile with the Ghostty colors on a #2b2a26 background.
 import AppKit
+// Colors are stored as sRGB, which matches what a color picker reads on screen.
+// Don't change them with AppleScript: it saves generic RGB, which renders lighter.
 func color(_ hex: String) -> Data {
   let v = UInt32(hex.dropFirst(), radix: 16)!
   let c = NSColor(srgbRed: CGFloat((v >> 16) & 0xff) / 255, green: CGFloat((v >> 8) & 0xff) / 255,
