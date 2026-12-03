@@ -3,91 +3,123 @@
 </h1>
 
 <p align="center">
-	<b><i>My dotfiles.</i></b><br>
+	<b><i>My dotfiles, managed with <a href="https://www.chezmoi.io">chezmoi</a>.</i></b><br>
 </p>
 
-## Setup on a new Mac
+## 🧭 How it works
 
-### 1. Homebrew
+This repo holds the "source" copy of my config. `chezmoi apply` copies it into my home folder.
+
+```mermaid
+flowchart LR
+    GH["☁️ GitHub<br/>riceset/dotfiles"] -- "chezmoi init / update" --> SRC["📁 ~/.local/share/chezmoi<br/>(this repo)"]
+    SRC -- "chezmoi apply" --> HOME["🏠 ~/.zshenv<br/>~/.gitconfig<br/>~/.config/…"]
+    HOME -- "chezmoi re-add" --> SRC
+    SRC -- "git push" --> GH
+```
+
+File names in the repo use chezmoi's naming: `dot_` becomes a leading `.`.
+
+| In this repo | On disk |
+| --- | --- |
+| `dot_zshenv` | `~/.zshenv` |
+| `dot_gitconfig` | `~/.gitconfig` |
+| `dot_config/zsh/dot_zshrc` | `~/.config/zsh/.zshrc` |
+
+## 🚀 Setup on a new Mac
+
+**1. 🍺 Homebrew**
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-### 2. CLI tools and apps
+**2. 📦 Tools and apps**
 
 ```sh
-brew install stow git git-lfs gh mise neovim tmux \
-  eza bat fd ripgrep fzf zoxide yazi btop git-delta jq
+brew install chezmoi git git-lfs gh mise neovim tmux \
+  eza bat fd ripgrep fzf zoxide yazi btop git-delta jq atuin starship
 brew install --cask ghostty font-jetbrains-mono-nerd-font
 ```
 
-| Tool | Replaces |
-| --- | --- |
-| [eza](https://github.com/eza-community/eza) | `ls` / lsd |
-| [bat](https://github.com/sharkdp/bat) | `cat` |
-| [fd](https://github.com/sharkdp/fd) | `find` |
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | `grep` |
-| [zoxide](https://github.com/ajeetdsouza/zoxide) | `cd` / z |
-| [yazi](https://github.com/sxyazi/yazi) | ranger |
-| [btop](https://github.com/aristocratos/btop) | htop |
-| [delta](https://github.com/dandavison/delta) | git's diff pager |
-| [Ghostty](https://ghostty.org) | kitty / iTerm2 |
-
-### 3. Dotfiles
+**3. 🏠 Dotfiles**
 
 ```sh
-git clone https://github.com/riceset/dotfiles ~/dotfiles
-cd ~/dotfiles/packages
-stow -vRt ~ *
+chezmoi init --apply riceset
 ```
 
-### 4. Languages (mise)
+That clones this repo to `~/.local/share/chezmoi` and writes every config file.
 
-Languages are managed with [mise](https://mise.jdx.dev), not Homebrew.
-Global versions live in `~/.config/mise/config.toml`.
+**4. 🧪 Languages (mise)**
 
 ```sh
-mise install            # installs node, python, go, rust from the global config
-mise use -g node@22     # change a global version
-mise use python@3.12    # pin a version for the current project (writes mise.toml)
+mise install            # node, python, go, rust from ~/.config/mise/config.toml
 ```
 
-### 5. Containers (Kiri)
+**5. 🐳 Containers (Kiri)**
 
-[Kiri](https://github.com/libracoder/kiri) replaces Docker Desktop. It bundles the
-`docker` CLI, Compose and buildx, and runs containers in a small Linux VM.
+[Kiri](https://github.com/libracoder/kiri) replaces Docker Desktop. It brings the `docker` CLI, Compose and buildx.
 
 ```sh
 brew install --cask libracoder/kiri/kiri
 /Applications/Kiri.app/Contents/MacOS/kiri setup --use --no-profiles
-docker run --rm alpine echo hello   # check it works
+docker run --rm alpine echo hello   # ✅ check it works
 ```
 
-`--no-profiles` stops `kiri setup` from writing to the shell config;
-`exports.zsh` already puts `~/.kiri/bin` (`docker`, `kiri`) on `PATH`.
-Use the cask, not the `libracoder/kiri/kiri` formula: the formula fails to
-install on 0.3.0 (`Errno::ENOENT: Kiri.app`).
+> [!NOTE]
+> Use the cask, not the `libracoder/kiri/kiri` formula: the formula fails to install on 0.3.0.
+> `--no-profiles` keeps Kiri out of the zsh config; `exports.zsh` already puts `~/.kiri/bin` on `PATH`.
 
-### 6. Claude Code
-
-Installed with its native installer (auto-updates, not via Homebrew):
+**6. 🤖 Claude Code**
 
 ```sh
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-## Packages
+## ✏️ Everyday use
 
-| Package | Config |
+| I want to… | Run |
 | --- | --- |
-| `zsh` | `~/.zshenv`, `~/.config/zsh/` |
-| `nvim` | `~/.config/nvim/` |
-| `tmux` | `~/.config/tmux/` |
-| `git` | `~/.gitconfig` |
-| `gh` | `~/.config/gh/config.yml` |
-| `ghostty` | `~/.config/ghostty/config` |
-| `yazi` | `~/.config/yazi/` |
-| `mise` | `~/.config/mise/config.toml` |
+| Edit a config file | `chezmoi edit ~/.config/zsh/aliases.zsh` |
+| See what would change | `chezmoi diff` |
+| Write the repo's files to my home | `chezmoi apply` |
+| Save a file an app changed (e.g. `lazy-lock.json`) | `chezmoi re-add` |
+| Open the repo to commit and push | `chezmoi cd` |
+| Pull my latest config on another Mac | `chezmoi update` |
+
+## 🧰 Tools
+
+| Tool | Replaces | Why |
+| --- | --- | --- |
+| 🔎 [ripgrep](https://github.com/BurntSushi/ripgrep) | `grep` | Very fast code search |
+| 📂 [fd](https://github.com/sharkdp/fd) | `find` | Simpler file search |
+| 🚀 [zoxide](https://github.com/ajeetdsouza/zoxide) | `cd` | `z <dir>` jumps to folders you use often |
+| 🔮 [fzf](https://github.com/junegunn/fzf) | — | Fuzzy finder: `Ctrl-T` files, `Alt-C` folders |
+| 🦇 [bat](https://github.com/sharkdp/bat) | `cat` | Syntax highlighting |
+| 📋 [eza](https://github.com/eza-community/eza) | `ls` | Icons and git status in listings |
+| 🎨 [delta](https://github.com/dandavison/delta) | git's diff pager | Easier-to-read diffs |
+| 🧩 [jq](https://github.com/jqlang/jq) | — | Work with JSON |
+| 📊 [btop](https://github.com/aristocratos/btop) | `top` | Resource monitor |
+| 🐢 [Atuin](https://github.com/atuinsh/atuin) | shell history | Search history with `Ctrl-R` (stays local) |
+| ⭐ [Starship](https://starship.rs) | shell prompt | Minimal prompt: folder, git branch, `$` |
+| 🗂️ [yazi](https://github.com/sxyazi/yazi) | ranger | Terminal file manager (`y`) |
+| 👻 [Ghostty](https://ghostty.org) | iTerm2 | Terminal app |
+| 🐳 [Kiri](https://github.com/libracoder/kiri) | Docker Desktop | Small, fast containers |
+| 🧪 [mise](https://mise.jdx.dev) | nvm, pyenv… | One tool for language versions |
+
+## 🗃️ What's in here
+
+| Config | Lives at |
+| --- | --- |
+| 🐚 zsh | `~/.zshenv`, `~/.config/zsh/` |
+| ⭐ Starship | `~/.config/starship.toml` |
+| 🐢 Atuin | `~/.config/atuin/config.toml` |
+| 📝 Neovim | `~/.config/nvim/` |
+| 🪟 tmux | `~/.config/tmux/` |
+| 🌿 git | `~/.gitconfig` |
+| 🐙 gh | `~/.config/gh/config.yml` |
+| 👻 Ghostty | `~/.config/ghostty/config` |
+| 🗂️ yazi | `~/.config/yazi/` |
+| 🧪 mise | `~/.config/mise/config.toml` |
 
 <a href="https://github.com/riceset/"><img align='right' src='https://user-images.githubusercontent.com/48802655/110702518-5fc7a700-81d1-11eb-9bff-35a31eb4f6d0.gif' width='60'></a>
