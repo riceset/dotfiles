@@ -102,6 +102,24 @@ Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono 
 🙈 The Claude desktop app's terminal has a fixed font and can't draw Nerd icons, so there
 `NO_NERD_FONT=1` is set (see `exports.zsh`) and eza, yazi and Neovim switch to plain text.
 
+## 🖥️ Terminal.app
+
+The `riceset` profile gives macOS's built-in Terminal the same look as Ghostty: a black
+background, the same colors, Maple Mono NF and a window title of just `user@computer`.
+
+```sh
+open ~/.config/terminal/riceset.terminal   # import it (opens one window)
+osascript -e 'tell application "Terminal" to set default settings to settings set "riceset"' \
+          -e 'tell application "Terminal" to set startup settings to settings set "riceset"'
+```
+
+To change it, edit `make-profile.swift` and rebuild the profile:
+
+```sh
+swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
+/tmp/make-profile "$(chezmoi source-path)/dot_config/terminal/riceset.terminal"
+```
+
 ## ✏️ Everyday use
 
 | I want to… | Run |
@@ -146,6 +164,7 @@ Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono 
 | 🌿 git | `~/.gitconfig` |
 | 🐙 gh | `~/.config/gh/config.yml` |
 | 👻 Ghostty | `~/.config/ghostty/config` |
+| 🖥️ Terminal.app | `~/.config/terminal/riceset.terminal` |
 | 🗂️ yazi | `~/.config/yazi/` |
 | 🧪 mise | `~/.config/mise/config.toml` |
 
