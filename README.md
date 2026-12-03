@@ -53,7 +53,23 @@ mise use -g node@22     # change a global version
 mise use python@3.12    # pin a version for the current project (writes mise.toml)
 ```
 
-### 5. Claude Code
+### 5. Containers (Kiri)
+
+[Kiri](https://github.com/libracoder/kiri) replaces Docker Desktop. It bundles the
+`docker` CLI, Compose and buildx, and runs containers in a small Linux VM.
+
+```sh
+brew install --cask libracoder/kiri/kiri
+/Applications/Kiri.app/Contents/MacOS/kiri setup --use --no-profiles
+docker run --rm alpine echo hello   # check it works
+```
+
+`--no-profiles` stops `kiri setup` from writing to the shell config;
+`exports.zsh` already puts `~/.kiri/bin` (`docker`, `kiri`) on `PATH`.
+Use the cask, not the `libracoder/kiri/kiri` formula: the formula fails to
+install on 0.3.0 (`Errno::ENOENT: Kiri.app`).
+
+### 6. Claude Code
 
 Installed with its native installer (auto-updates, not via Homebrew):
 
