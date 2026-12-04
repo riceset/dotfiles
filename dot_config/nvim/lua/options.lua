@@ -28,6 +28,8 @@ o.termguicolors = true
 o.timeoutlen = 400
 o.undofile = true
 o.cursorline = true
+-- highlight only the line number: with terminal colors the "dim" theme draws the line as an underline
+o.cursorlineopt = "number"
 
 -- add binaries installed by mason.nvim to path
 local is_windows = vim.loop.os_uname().sysname == "Windows_NT"
