@@ -90,6 +90,21 @@ xcodebuild -downloadPlatform iOS   # the iOS simulator runtime (~8 GB)
 open -a Simulator        # ✅ check it works
 ```
 
+🪶 Slim the simulator with [simslim](https://github.com/MobAI-App/simslim): it turns off ~170 background
+services a simulator doesn't need, so it uses far less memory.
+
+```sh
+brew install mobai-app/tap/simslim
+simslim list                                       # find the simulator's UDID
+simslim on <udid> --preserve-boot-state            # slim it (`simslim off <udid>` undoes it)
+simslim disk-plan <udid>                           # see what can be cleaned
+simslim disk-clean <udid> --categories caches,logs,temporary --confirm
+```
+
+> [!NOTE]
+> Needs an iOS 18 or newer simulator runtime. `disk-clean` deletes for good, but only
+> generated files: apps, app data and documents stay.
+
 **7. 🤖 Claude Code**
 
 ```sh
@@ -164,6 +179,7 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | 🐳 [Kiri](https://github.com/libracoder/kiri) | Docker Desktop | Small, fast containers |
 | 🧪 [mise](https://mise.jdx.dev) | nvm, pyenv… | One tool for language versions |
 | 📱 [xcodes](https://github.com/XcodesOrg/xcodes) | App Store | Install and switch Xcode versions |
+| 🪶 [simslim](https://github.com/MobAI-App/simslim) | — | Lighter iOS simulators: less memory, cache cleanup |
 
 ## 🗃️ What's in here
 
