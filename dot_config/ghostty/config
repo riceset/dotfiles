@@ -34,12 +34,12 @@ cursor-style-blink = false
 window-padding-x = 16
 window-padding-y = 12
 window-padding-balance = true
-# Top bar in the background color: draggable, no window buttons
+# Top bar in the background color: draggable, with the window buttons
 macos-titlebar-style = transparent
-macos-window-buttons = hidden
+macos-window-buttons = visible
 macos-titlebar-proxy-icon = hidden
-# Fixed window title (user@computer, filled in by chezmoi)
-title = {{ .chezmoi.username }}@{{ .chezmoi.hostname }}
+# Title "user@host: dir" comes from prompt.zsh, so Ghostty's own folder title is off
+shell-integration-features = no-title
 # A little see-through, with blur behind it
 background-opacity = 0.92
 background-blur = true
