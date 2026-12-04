@@ -37,6 +37,7 @@ window-padding-balance = true
 # Top bar in the background color: draggable, no window buttons
 macos-titlebar-style = transparent
 macos-window-buttons = hidden
+macos-titlebar-proxy-icon = hidden
 # A little see-through, with blur behind it
 background-opacity = 0.92
 background-blur = true
