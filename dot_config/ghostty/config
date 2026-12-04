@@ -34,6 +34,8 @@ cursor-style-blink = false
 window-padding-x = 3
 window-padding-y = 3
 macos-titlebar-style = hidden
+# Custom app icon: ~/.config/ghostty/Ghostty.icns (Ghostty Light, macOS 27 style)
+macos-icon = custom
 confirm-close-surface = false
 
 # Behaviour
