@@ -1,4 +1,4 @@
-// Builds riceset.terminal: a Terminal.app profile with a soft palette on a #2b2a26 background.
+// Builds riceset.terminal: a Terminal.app profile with the Ghostty colors on a #2b2a26 background.
 import AppKit
 // Colors are stored as sRGB, which matches what a color picker reads on screen.
 // Don't change them with AppleScript: it saves generic RGB, which renders lighter.
