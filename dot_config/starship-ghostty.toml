@@ -1,0 +1,17 @@
+# Starship prompt for Ghostty: like starship.toml but without the folder,
+# which Ghostty shows in the title bar (see prompt.zsh).
+# Docs: https://starship.rs/config/
+add_newline = false
+format = "$git_branch$git_status$character"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "purple"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "red"
+
+[character]
+success_symbol = "[\\$](white)"
+error_symbol = "[\\$](red)"

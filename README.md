@@ -158,7 +158,7 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | Config | Lives at |
 | --- | --- |
 | 🐚 zsh | `~/.zshenv`, `~/.config/zsh/` |
-| ⭐ Starship | `~/.config/starship.toml` |
+| ⭐ Starship | `~/.config/starship.toml` (`starship-ghostty.toml` in Ghostty) |
 | 🐢 Atuin | `~/.config/atuin/config.toml` |
 | 📝 Neovim | `~/.config/nvim/` |
 | 🪟 tmux | `~/.config/tmux/` |

@@ -9,7 +9,9 @@ else
   echo -ne "\033]0;\007"
 fi
 
-# Prompt: Starship (~/.config/starship.toml), or a plain "$ " without it
+# Prompt: Starship (~/.config/starship.toml), or a plain "$ " without it.
+# Ghostty shows the folder in its title bar, so its prompt leaves it out.
+[[ "$TERM_PROGRAM" == ghostty ]] && export STARSHIP_CONFIG="$HOME/.config/starship-ghostty.toml"
 if command -v starship >/dev/null; then
   eval "$(starship init zsh)"
 else
