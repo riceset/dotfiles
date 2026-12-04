@@ -1,9 +1,9 @@
 # Window title
-#   Ghostty: just the dir, updated before each prompt. The dir is kept short:
+#   Ghostty and tmux: just the dir, updated before each prompt. The dir is kept short:
 #     in a git repo it starts at the repo name: repo, repo/a/b, repo/…/b/c
 #     elsewhere it is the last 3 folders:       ~/a/b, …/b/c/d
 #   other terminals: left blank
-if [[ "$TERM_PROGRAM" == ghostty ]]; then
+if [[ "$TERM_PROGRAM" == (ghostty|tmux) ]]; then
   _title_user_host_dir() {
     local dir repo
     local -a info parts
@@ -28,8 +28,8 @@ else
 fi
 
 # Prompt: Starship (~/.config/starship.toml), or a plain "$ " without it.
-# Ghostty (title bar) and the Claude app terminal leave the folder out: just "$".
-[[ "$TERM_PROGRAM" == (ghostty|claude-desktop) ]] && export STARSHIP_CONFIG="$HOME/.config/starship-ghostty.toml"
+# Ghostty and tmux (title bar) and the Claude app terminal leave the folder out: just "$".
+[[ "$TERM_PROGRAM" == (ghostty|tmux|claude-desktop) ]] && export STARSHIP_CONFIG="$HOME/.config/starship-ghostty.toml"
 if command -v starship >/dev/null; then
   eval "$(starship init zsh)"
 else

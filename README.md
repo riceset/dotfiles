@@ -168,6 +168,31 @@ Ghostty reloads the config with `Cmd-Shift-,`.
 🎨 A custom app icon (Ghostty Light, macOS 27 style) is in `~/.config/ghostty/Ghostty.icns`.
 To use it, uncomment `macos-icon = custom` in the config.
 
+## 🪟 tmux
+
+[tmux](https://github.com/tmux/tmux) runs inside Ghostty and keeps sessions alive. Its config is
+`~/.config/tmux/tmux.conf`.
+
+- 🎨 **Same colors as Ghostty**: tmux uses the terminal's own colors, so it follows light/dark too.
+  The status bar has no background: the session name in blue, then the windows (`1 nvim  2 zsh`)
+- 🏷️ **Same title**: Ghostty's window shows the active pane's folder (set by `prompt.zsh`), and the
+  prompt stays a bare `$`
+- 📋 **Copying reaches the macOS clipboard**, from the mouse or vi copy mode
+- ⚡ **Neovim-friendly**: no Esc delay, true color, and files reload when you come back to them
+- 📂 New windows and splits open in the **current folder**; windows and panes count from **1**
+
+The prefix is the default `Ctrl-b`.
+
+| Keys | Does |
+| --- | --- |
+| `prefix` `\|` / `-` | Split side by side / top and bottom |
+| `prefix` `h` `j` `k` `l` | Move between panes |
+| `prefix` `H` `J` `K` `L` | Resize the pane (hold to repeat) |
+| `prefix` `c` | New window |
+| `prefix` `x` / `&` | Close the pane / window, without asking |
+| `prefix` `[` then `v`, `y` | Copy mode: select, copy (`Ctrl-v` for a block) |
+| `prefix` `r` | Reload the config |
+
 ## ✏️ Everyday use
 
 | I want to… | Run |
@@ -195,6 +220,7 @@ To use it, uncomment `macos-icon = custom` in the config.
 | 🐢 [Atuin](https://github.com/atuinsh/atuin) | shell history | Search history with `Ctrl-R` (stays local) |
 | ⭐ [Starship](https://starship.rs) | shell prompt | Minimal prompt: folder, git branch, `$` |
 | 🗂️ [yazi](https://github.com/sxyazi/yazi) | ranger | Terminal file manager (`y`) |
+| 🪟 [tmux](https://github.com/tmux/tmux) | — | Splits, windows and sessions that stay alive |
 | 👻 [Ghostty](https://ghostty.org) | iTerm2 | Terminal app |
 | 🔤 [Maple Mono NF](https://font.subf.dev) | — | Font with ligatures, cursive italics and Nerd icons |
 | 🐳 [Kiri](https://github.com/libracoder/kiri) | Docker Desktop | Small, fast containers |
