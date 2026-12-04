@@ -40,9 +40,6 @@ macos-window-buttons = visible
 macos-titlebar-proxy-icon = hidden
 # Title "user@host: dir" comes from prompt.zsh, so Ghostty's own folder title is off
 shell-integration-features = no-title
-# A little see-through, with blur behind it
-background-opacity = 0.92
-background-blur = true
 # Custom app icon: ~/.config/ghostty/Ghostty.icns (Ghostty Light, macOS 27 style)
 macos-icon = custom
 confirm-close-surface = false
