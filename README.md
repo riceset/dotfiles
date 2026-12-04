@@ -86,6 +86,7 @@ Installed with [xcodes](https://github.com/XcodesOrg/xcodes): the normal (stable
 ```sh
 brew install xcodesorg/made/xcodes aria2
 xcodes install --latest --experimental-unxip --select --empty-trash
+xcodebuild -downloadPlatform iOS   # the iOS simulator runtime (~8 GB)
 open -a Simulator        # ✅ check it works
 ```
 
