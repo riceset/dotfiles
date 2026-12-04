@@ -1,5 +1,5 @@
 # Window title
-#   Ghostty: "user@host: dir", updated before each prompt. The dir is kept short:
+#   Ghostty: just the dir, updated before each prompt. The dir is kept short:
 #     in a git repo it starts at the repo name: repo, repo/a/b, repo/…/b/c
 #     elsewhere it is the last 3 folders:       ~/a/b, …/b/c/d
 #   other terminals (Terminal.app): left blank
@@ -19,7 +19,7 @@ if [[ "$TERM_PROGRAM" == ghostty ]]; then
     else
       dir=$(print -P '%(4~|…/%3~|%~)')
     fi
-    print -n "\e]0;${USER}@${HOST%%.*}: ${dir}\a"
+    print -n "\e]0;${dir}\a"
   }
   autoload -Uz add-zsh-hook
   add-zsh-hook precmd _title_user_host_dir

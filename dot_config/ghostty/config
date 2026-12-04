@@ -12,13 +12,13 @@ cursor-style-blink = false
 
 # Window
 window-padding-x = 16
-window-padding-y = 12
-window-padding-balance = true
+window-padding-y = 2,12
+window-padding-balance = false
 # Top bar in the background color: draggable, with the window buttons
 macos-titlebar-style = transparent
 macos-window-buttons = visible
 macos-titlebar-proxy-icon = hidden
-# Title "user@host: dir" comes from prompt.zsh, so Ghostty's own folder title is off
+# Title (the current dir) comes from prompt.zsh, so Ghostty's own folder title is off
 shell-integration-features = no-title
 # Custom app icon: ~/.config/ghostty/Ghostty.icns (Ghostty Light, macOS 27 style)
 macos-icon = custom
