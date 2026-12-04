@@ -38,6 +38,8 @@ window-padding-balance = true
 macos-titlebar-style = transparent
 macos-window-buttons = hidden
 macos-titlebar-proxy-icon = hidden
+# Fixed window title (user@computer, filled in by chezmoi)
+title = {{ .chezmoi.username }}@{{ .chezmoi.hostname }}
 # A little see-through, with blur behind it
 background-opacity = 0.92
 background-blur = true
