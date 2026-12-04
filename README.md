@@ -79,7 +79,17 @@ rmdir ~/Kiri
 > Use the cask, not the `libracoder/kiri/kiri` formula: the formula fails to install on 0.3.0.
 > `--no-profiles` keeps Kiri out of the zsh config; `exports.zsh` already puts `~/.kiri/bin` on `PATH`.
 
-**6. 🤖 Claude Code**
+**6. 📱 Xcode (iOS simulators)**
+
+Installed with [xcodes](https://github.com/XcodesOrg/xcodes): the normal (stable) release, not a beta. It asks for your Apple ID.
+
+```sh
+brew install xcodesorg/made/xcodes aria2
+xcodes install --latest --experimental-unxip --select --empty-trash
+open -a Simulator        # ✅ check it works
+```
+
+**7. 🤖 Claude Code**
 
 ```sh
 curl -fsSL https://claude.ai/install.sh | bash
@@ -152,6 +162,7 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | 🔤 [Maple Mono NF](https://font.subf.dev) | — | Font with ligatures, cursive italics and Nerd icons |
 | 🐳 [Kiri](https://github.com/libracoder/kiri) | Docker Desktop | Small, fast containers |
 | 🧪 [mise](https://mise.jdx.dev) | nvm, pyenv… | One tool for language versions |
+| 📱 [xcodes](https://github.com/XcodesOrg/xcodes) | App Store | Install and switch Xcode versions |
 
 ## 🗃️ What's in here
 
