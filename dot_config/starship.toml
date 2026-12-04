@@ -16,5 +16,5 @@ format = "([$all_status$ahead_behind]($style) )"
 style = "red"
 
 [character]
-success_symbol = "[\\$](white)"
+success_symbol = "\\$"   # default text color, readable on light and dark
 error_symbol = "[\\$](red)"

@@ -164,7 +164,7 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | 🪟 tmux | `~/.config/tmux/` |
 | 🌿 git | `~/.gitconfig` |
 | 🐙 gh | `~/.config/gh/config.yml` |
-| 👻 Ghostty | `~/.config/ghostty/config` |
+| 👻 Ghostty | `~/.config/ghostty/config`, light and dark themes in `themes/` |
 | 🖥️ Terminal.app | `~/.config/terminal/riceset.terminal` |
 | 🗂️ yazi | `~/.config/yazi/` |
 | 🧪 mise | `~/.config/mise/config.toml` |

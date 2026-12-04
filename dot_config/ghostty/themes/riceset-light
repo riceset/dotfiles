@@ -1,0 +1,22 @@
+# riceset light: white background, the dark theme's hues darkened to read on white
+background = #ffffff
+foreground = #3a3c4e
+cursor-color = #3a3c4e
+selection-background = #c8cde3
+selection-foreground = #3a3c4e
+palette = 0=#3a3c4e
+palette = 1=#c8364c
+palette = 2=#3f7a22
+palette = 3=#9a6512
+palette = 4=#2f62c9
+palette = 5=#7a4bbf
+palette = 6=#167a71
+palette = 7=#6b6f87
+palette = 8=#7a7f9a
+palette = 9=#d6475d
+palette = 10=#4d8a2f
+palette = 11=#a8721e
+palette = 12=#3d70d6
+palette = 13=#8858cc
+palette = 14=#1f8a80
+palette = 15=#8a8fa8
