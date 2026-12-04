@@ -1,4 +1,4 @@
-# riceset dark: warm dark grey background (#2b2a26, same as Terminal.app), soft blue-grey text
+# riceset dark: warm dark grey background (#2b2a26), soft blue-grey text
 background = #2b2a26
 foreground = #a0a8cd
 cursor-color = #a0a8cd

@@ -21,7 +21,7 @@ macos-titlebar-proxy-icon = hidden
 # Title (the current dir) comes from prompt.zsh, so Ghostty's own folder title is off
 shell-integration-features = no-title
 # Custom app icon: ~/.config/ghostty/Ghostty.icns (Ghostty Light, macOS 27 style)
-macos-icon = custom
+# macos-icon = custom
 confirm-close-surface = false
 
 # Behaviour

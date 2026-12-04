@@ -2,7 +2,7 @@
 #   Ghostty: just the dir, updated before each prompt. The dir is kept short:
 #     in a git repo it starts at the repo name: repo, repo/a/b, repo/…/b/c
 #     elsewhere it is the last 3 folders:       ~/a/b, …/b/c/d
-#   other terminals (Terminal.app): left blank
+#   other terminals: left blank
 if [[ "$TERM_PROGRAM" == ghostty ]]; then
   _title_user_host_dir() {
     local dir repo

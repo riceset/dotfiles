@@ -128,24 +128,23 @@ Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono 
 🙈 The Claude desktop app's terminal has a fixed font and can't draw Nerd icons, so there
 `NO_NERD_FONT=1` is set (see `exports.zsh`) and eza, yazi and Neovim switch to plain text.
 
-## 🖥️ Terminal.app
+## 👻 Ghostty
 
-The `riceset` profile gives macOS's built-in Terminal the same look as Ghostty: a warm dark grey
-(`#2b2a26`) background, the same colors, Maple Mono NF and an empty window title.
+[Ghostty](https://ghostty.org) is my terminal. Its config lives in `~/.config/ghostty/config`:
 
-```sh
-open ~/.config/terminal/riceset.terminal   # import it (opens one window)
-osascript -e 'tell application "Terminal" to set default settings to settings set "riceset"' \
-          -e 'tell application "Terminal" to set startup settings to settings set "riceset"'
-defaults write com.apple.Terminal ShowLineMarks -bool false   # no [ ] marks beside prompts
-```
+- 🌗 **Colors follow macOS light/dark**: `riceset-dark` (warm dark grey `#2b2a26`) and
+  `riceset-light`, both in `~/.config/ghostty/themes/`
+- 🔤 **Maple Mono NF** at 13 pt with ligatures
+- 🪟 **Clean window**: a transparent, draggable title bar with the window buttons, no folder icon,
+  and roomy padding
+- 🏷️ **Title** is just the current folder, set by `prompt.zsh` (Ghostty's own title is off), so the
+  prompt itself is only `$` (`starship-ghostty.toml`)
+- 📋 **Copy on select**, faster mouse scrolling, no "close this window?" prompt
 
-To change it, edit `make-profile.swift` and rebuild the profile:
+Ghostty reloads the config with `Cmd-Shift-,`.
 
-```sh
-swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
-/tmp/make-profile "$(chezmoi source-path)/dot_config/terminal/riceset.terminal"
-```
+🎨 A custom app icon (Ghostty Light, macOS 27 style) is in `~/.config/ghostty/Ghostty.icns`.
+To use it, uncomment `macos-icon = custom` in the config.
 
 ## ✏️ Everyday use
 
@@ -193,7 +192,6 @@ swiftc -o /tmp/make-profile ~/.config/terminal/make-profile.swift
 | 🌿 git | `~/.gitconfig` |
 | 🐙 gh | `~/.config/gh/config.yml` |
 | 👻 Ghostty | `~/.config/ghostty/config`, light and dark themes in `themes/` |
-| 🖥️ Terminal.app | `~/.config/terminal/riceset.terminal` |
 | 🗂️ yazi | `~/.config/yazi/` |
 | 🧪 mise | `~/.config/mise/config.toml` |
 
