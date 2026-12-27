@@ -186,12 +186,12 @@ the terminal's colors, so they change with it, and all of them follow macOS ligh
 | Color | Dark | Light | In code |
 | --- | --- | --- | --- |
 | 🟣 Purple | `#bf68d9` | `#9c189a` | keywords: `return` `@interface` `#import`, and operators |
-| 🔵 Blue | `#4fa6ed` | `#376ee8` | functions and methods |
-| 🟢 Green | `#8ebd6b` | `#479846` | strings |
+| 🔵 Blue | `#4fa6ed` | `#2b65e7` | functions and methods |
+| 🟢 Green | `#8ebd6b` | `#3a7c39` | strings |
 | 🟡 Yellow | `#e2b86b` | `#8f5f00` | classes and types |
-| 🟠 Orange | `#cc9057` | `#b77b00` | numbers, constants, `int` `void` `BOOL`, Swift enum cases |
-| 🔴 Red | `#e55561` | `#d94c40` | variables, and in italics `self` `this` and parameters |
-| 🩵 Cyan | `#48b0bd` | `#007bb2` | properties, fields and Swift argument labels |
+| 🟠 Orange | `#cc9057` | `#b34f00` | numbers, constants, `int` `void` `BOOL`, Swift enum cases |
+| 🔴 Red | `#e55561` | `#cc3529` | variables, and in italics `self` `this` and parameters |
+| 🩵 Cyan | `#48b0bd` | `#0075aa` | properties, fields and Swift argument labels |
 
 To change one, edit it in the theme, then `chezmoi apply` and `Cmd-Shift-,` in Ghostty:
 
