@@ -18,6 +18,9 @@ fi
 # eza: two spaces after icons (Nerd icons are drawn wide and cover a single space)
 export EZA_ICON_SPACING=2
 
+# Claude Code: exact theme colors inside tmux (it uses only 256 there by default)
+export CLAUDE_CODE_TMUX_TRUECOLOR=1
+
 # Editor
 export VISUAL=nvim
 export EDITOR=nvim

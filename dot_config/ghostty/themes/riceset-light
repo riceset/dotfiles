@@ -1,22 +1,25 @@
-# riceset light: white background, the dark theme's hues darkened to read on white
+# One Dark Darker Light (github.com/navarasu/onedark.nvim), with four changes:
+# the background is white, like ChatGPT's,
+# 0 is dark, so black text shows, 8 is a darker grey, and 11 is the orange
 background = #ffffff
-foreground = #3a3c4e
-cursor-color = #3a3c4e
-selection-background = #c8cde3
-selection-foreground = #3a3c4e
-palette = 0=#3a3c4e
-palette = 1=#c8364c
-palette = 2=#3f7a22
-palette = 3=#9a6512
-palette = 4=#2f62c9
-palette = 5=#7a4bbf
-palette = 6=#167a71
-palette = 7=#6b6f87
-palette = 8=#7a7f9a
-palette = 9=#d6475d
-palette = 10=#4d8a2f
-palette = 11=#a8721e
-palette = 12=#3d70d6
-palette = 13=#8858cc
-palette = 14=#1f8a80
-palette = 15=#8a8fa8
+foreground = #31353d
+cursor-color = #31353d
+cursor-text = #ffffff
+selection-background = #cfcfcf
+selection-foreground = #31353d
+palette = 0=#31353d
+palette = 1=#d94c40
+palette = 2=#479846
+palette = 3=#8f5f00
+palette = 4=#376ee8
+palette = 5=#9c189a
+palette = 6=#007bb2
+palette = 7=#7a7d82
+palette = 8=#7a7d82
+palette = 9=#d94c40
+palette = 10=#479846
+palette = 11=#b77b00
+palette = 12=#376ee8
+palette = 13=#9c189a
+palette = 14=#007bb2
+palette = 15=#31353d
