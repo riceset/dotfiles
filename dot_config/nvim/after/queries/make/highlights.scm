@@ -10,3 +10,8 @@
 
 (variable_assignment ["=" ":=" "::=" "?=" "+="] @make.symbol)
 (rule [":" "::" "&:" "|"] @make.symbol)
+
+; The targets that another one needs: re: fclean all
+(rule
+  normal: (prerequisites
+    (word) @function))

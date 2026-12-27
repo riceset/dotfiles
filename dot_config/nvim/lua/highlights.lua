@@ -17,6 +17,8 @@ local colors = {
   ["@constructor"] = blue,
   ["@function.builtin"] = blue,
   ["@function.macro"] = blue,
+  ["@variable"] = red, -- upright; self and parameters are the italic ones
+  ["@operator"] = purple, -- = + && ->
   ["@variable.builtin"] = red, -- self, super, this
   ["@variable.parameter"] = red,
   ["@variable.member"] = cyan,

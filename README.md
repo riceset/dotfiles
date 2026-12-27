@@ -185,13 +185,13 @@ the terminal's colors, so they change with it, and all of them follow macOS ligh
 
 | Color | Dark | Light | In code |
 | --- | --- | --- | --- |
-| 🟣 Purple | `#bf68d9` | `#9c189a` | keywords: `return` `@interface` `#import` |
+| 🟣 Purple | `#bf68d9` | `#9c189a` | keywords: `return` `@interface` `#import`, and operators |
 | 🔵 Blue | `#4fa6ed` | `#376ee8` | functions and methods |
 | 🟢 Green | `#8ebd6b` | `#479846` | strings |
 | 🟡 Yellow | `#e2b86b` | `#8f5f00` | classes and types |
-| 🟠 Orange | `#cc9057` | `#b77b00` | numbers, `int` `void` `BOOL` |
-| 🔴 Red | `#e55561` | `#d94c40` | `self` `this`, parameters |
-| 🩵 Cyan | `#48b0bd` | `#007bb2` | properties and fields |
+| 🟠 Orange | `#cc9057` | `#b77b00` | numbers, constants, `int` `void` `BOOL`, Swift enum cases |
+| 🔴 Red | `#e55561` | `#d94c40` | variables, and in italics `self` `this` and parameters |
+| 🩵 Cyan | `#48b0bd` | `#007bb2` | properties, fields and Swift argument labels |
 
 To change one, edit it in the theme, then `chezmoi apply` and `Cmd-Shift-,` in Ghostty:
 
@@ -257,6 +257,8 @@ Neovim 0.12 and `tree-sitter-cli`, both in the `brew install` above.
 - 📦 The languages I use (C, C++, Objective-C, Swift, web, Python, Ruby, Go, Rust…) install on the first
   start. **Any other installs itself** the first time you open a file of it
 - ✍️ **Italics** like in VS Code: comments, keywords, `self`/`this` and parameters
+- 🌈 **No plain words**: variables and operators have a color too
+- 🐦 **Swift** has extra rules for types, enum cases, closure parameters and `@State`
 - 🛠️ **Makefiles** are more colorful than usual: flags, values, files, `$(…)` and `$@` each get a color
 - 🍎 `.m` files, and `.h` files next to one, open as **Objective-C** even when they are empty
 
@@ -264,6 +266,7 @@ Neovim 0.12 and `tree-sitter-cli`, both in the `brew install` above.
 | --- | --- |
 | Add a language | add it to the list in `lua/plugins/configs/treesitter.lua` |
 | Change a color or an italic | edit `lua/highlights.lua` |
+| Color something that has no color | add a rule to `after/queries/<language>/highlights.scm` |
 | Update the parsers | `:TSUpdate` |
 | Find out why colors are missing | `:checkhealth nvim-treesitter` |
 
@@ -329,7 +332,8 @@ Under `~/.config/nvim/`:
 | `lua/plugins/` | Plugins and their setup |
 | `lua/objc_indent.lua`, `after/indent/` | Indentation for Objective-C and Swift |
 | `lua/binary.lua`, `syntax/disasm.vim` | The view for binary files |
-| `after/queries/make/`, `after/syntax/make.vim` | Makefile colors |
+| `after/queries/` | Extra colors for Swift, shell, SQL, CSS, Dockerfiles and Makefiles |
+| `after/syntax/make.vim` | Colors inside the values of a Makefile |
 
 ## ✏️ Everyday use
 
