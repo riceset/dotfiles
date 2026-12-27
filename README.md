@@ -37,8 +37,8 @@ File names in the repo use chezmoi's naming: `dot_` becomes a leading `.`.
 **2. 📦 Tools and apps**
 
 ```sh
-brew install chezmoi git git-lfs gh mise neovim tmux \
-  eza bat fd ripgrep fzf zoxide yazi btop git-delta jq atuin starship
+brew install chezmoi git git-lfs gh mise neovim tree-sitter-cli tmux \
+  eza bat fd ripgrep fzf zoxide yazi btop git-delta jq atuin
 brew install --cask ghostty font-maple-mono-nf
 ```
 
@@ -98,6 +98,16 @@ Then keep one simulator and slim it: see [iOS development](#-ios-development).
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
+🎨 Same colors as the terminal, One Dark Darker:
+
+```sh
+claude plugin marketplace add navarasu/onedark.nvim
+claude plugin install onedark-classic@navarasu
+```
+
+Then pick **One Dark Classic - Darker** in `/theme`, or **Darker Light** for light mode: it doesn't
+switch by itself. `exports.zsh` sets `CLAUDE_CODE_TMUX_TRUECOLOR=1` so tmux shows the exact colors.
+
 ## 📱 iOS development
 
 ### 🪶 One slim simulator
@@ -139,7 +149,7 @@ I use **[Maple Mono NF](https://font.subf.dev)** everywhere: a rounded coding fo
 
 - 🔗 **ligatures**: `=>` `->` `!=` `===` `<=` turn into single symbols
 - ✍️ **cursive italics** for comments and italic text
-- 🧩 **Nerd Font icons** built in (eza, Starship, Neovim)
+- 🧩 **Nerd Font icons** built in (eza, Neovim)
 
 ```sh
 brew install --cask font-maple-mono-nf
@@ -154,19 +164,51 @@ Ghostty picks it up from `~/.config/ghostty/config` (`font-family = "Maple Mono 
 
 [Ghostty](https://ghostty.org) is my terminal. Its config lives in `~/.config/ghostty/config`:
 
-- 🌗 **Colors follow macOS light/dark**: `riceset-dark` (warm dark grey `#2b2a26`) and
-  `riceset-light`, both in `~/.config/ghostty/themes/`
+- 🌗 **One Dark Darker, light and dark**: follows macOS. See [Colors](#-colors)
 - 🔤 **Maple Mono NF** at 13 pt with ligatures
 - 🪟 **Clean window**: a transparent, draggable title bar with the window buttons, no folder icon,
   and roomy padding
-- 🏷️ **Title** is just the current folder, set by `prompt.zsh` (Ghostty's own title is off), so the
-  prompt itself is only `$` (`starship-ghostty.toml`)
+- 🧘 **Quiet**: no window title, and the prompt is [just `❯`](#-prompt)
 - 📋 **Copy on select**, faster mouse scrolling, no "close this window?" prompt
 
 Ghostty reloads the config with `Cmd-Shift-,`.
 
 🎨 A custom app icon (Ghostty Light, macOS 27 style) is in `~/.config/ghostty/Ghostty.icns`.
 To use it, uncomment `macos-icon = custom` in the config.
+
+## 🎨 Colors
+
+One palette for everything: [One Dark Darker](https://github.com/navarasu/onedark.nvim) and its light
+version, on a neutral background (`#181818` in dark mode, white in light). It lives only in Ghostty's
+themes, `riceset-dark` and `riceset-light` in `~/.config/ghostty/themes/`. The prompt, tmux and Neovim use
+the terminal's colors, so they change with it, and all of them follow macOS light/dark.
+
+| Color | Dark | Light | In code |
+| --- | --- | --- | --- |
+| 🟣 Purple | `#bf68d9` | `#9c189a` | keywords: `return` `@interface` `#import` |
+| 🔵 Blue | `#4fa6ed` | `#376ee8` | functions and methods |
+| 🟢 Green | `#8ebd6b` | `#479846` | strings |
+| 🟡 Yellow | `#e2b86b` | `#8f5f00` | classes and types |
+| 🟠 Orange | `#cc9057` | `#b77b00` | numbers, `int` `void` `BOOL` |
+| 🔴 Red | `#e55561` | `#d94c40` | `self` `this`, parameters |
+| 🩵 Cyan | `#48b0bd` | `#007bb2` | properties and fields |
+
+To change one, edit it in the theme, then `chezmoi apply` and `Cmd-Shift-,` in Ghostty:
+
+```sh
+chezmoi edit --apply ~/.config/ghostty/themes/riceset-dark
+```
+
+## ❯ Prompt
+
+```text
+❯ echo hello
+hello
+❯
+```
+
+Green, or red if the last command failed. No folder, no git: `pwd` and `git status` when I need them.
+It is plain zsh, in `~/.config/zsh/prompt.zsh`. Other terminals get a `$`.
 
 ## 🪟 tmux
 
@@ -175,13 +217,20 @@ To use it, uncomment `macos-icon = custom` in the config.
 
 - 🎨 **Same colors as Ghostty**: tmux uses the terminal's own colors, so it follows light/dark too.
   The status bar has no background: the session name in blue, then the windows (`1 nvim  2 zsh`)
-- 🏷️ **Same title**: Ghostty's window shows the active pane's folder (set by `prompt.zsh`), and the
-  prompt stays a bare `$`
+- ➖ **Plain grey line** between panes, the same around the active one
 - 📋 **Copying reaches the macOS clipboard**, from the mouse or vi copy mode
 - ⚡ **Neovim-friendly**: no Esc delay, true color, and files reload when you come back to them
 - 📂 New windows and splits open in the **current folder**; windows and panes count from **1**
 
-The prefix is the default `Ctrl-b`.
+The prefix is the default `Ctrl-b`: press it, let go, then press the key. For example, an editor with a
+shell under it:
+
+```text
+nvim main.m      open the editor
+Ctrl-b  -        split top and bottom
+make             build in the new pane
+Ctrl-b  k        back up to the editor
+```
 
 | Keys | Does |
 | --- | --- |
@@ -192,6 +241,95 @@ The prefix is the default `Ctrl-b`.
 | `prefix` `x` / `&` | Close the pane / window, without asking |
 | `prefix` `[` then `v`, `y` | Copy mode: select, copy (`Ctrl-v` for a block) |
 | `prefix` `r` | Reload the config |
+
+## 📝 Neovim
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/nvim-code-dark.png">
+  <img src="assets/nvim-code-light.png" width="620" alt="An Objective-C class and a Makefile in Neovim">
+</picture>
+
+### 🌳 Syntax highlighting
+
+From [Tree-sitter](https://github.com/nvim-treesitter/nvim-treesitter), on its `main` branch. It needs
+Neovim 0.12 and `tree-sitter-cli`, both in the `brew install` above.
+
+- 📦 The languages I use (C, C++, Objective-C, Swift, web, Python, Ruby, Go, Rust…) install on the first
+  start. **Any other installs itself** the first time you open a file of it
+- ✍️ **Italics** like in VS Code: comments, keywords, `self`/`this` and parameters
+- 🛠️ **Makefiles** are more colorful than usual: flags, values, files, `$(…)` and `$@` each get a color
+- 🍎 `.m` files, and `.h` files next to one, open as **Objective-C** even when they are empty
+
+| I want to… | Do |
+| --- | --- |
+| Add a language | add it to the list in `lua/plugins/configs/treesitter.lua` |
+| Change a color or an italic | edit `lua/highlights.lua` |
+| Update the parsers | `:TSUpdate` |
+| Find out why colors are missing | `:checkhealth nvim-treesitter` |
+
+### 📐 Indentation
+
+A tab is **4 spaces**. Go and Makefiles keep real tabs; Ruby, YAML and Terraform keep 2 spaces. `gg=G`
+indents the whole file again.
+
+It is Neovim's own indentation, plus rules for what it gets wrong. `@private` stays at the margin, like
+`private:` in C++, and what follows goes one level in:
+
+```objc
+@interface Player : NSObject {
+@private
+    int hp;
+}
+
+@end
+```
+
+### 🔬 Binary files
+
+Opening a program shows what is in it instead of `^@^@^@`: its libraries, its symbols and its
+**assembly**, with C++ names spelled out (`Player::damage(int)`). Any other binary file shows a hex dump.
+
+```sh
+clang -framework Foundation main.m -o player
+nvim player
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/nvim-binary-dark.png">
+  <img src="assets/nvim-binary-light.png" width="620" alt="A program opened in Neovim: libraries, symbols and assembly">
+</picture>
+
+The view is read-only, so saving can't break the program. `:e ++bin` shows the raw bytes and
+`:e ++nobin` comes back.
+
+### ⌨️ Keys
+
+The leader is `Space`.
+
+| Keys | Does |
+| --- | --- |
+| `Space` `f` `f` / `Space` `f` `g` | Find a file / search text in all files |
+| `Ctrl-n` / `Ctrl-h` | Open or close the file tree / go to it |
+| `Space` `/` | Comment the line or the selection |
+| `Space` `f` `m` | Format the file |
+| `Ctrl-s` | Save |
+| `Ctrl-c` | Copy the whole file |
+| `Ctrl-q` | Close the file |
+| `j` `k`, typed fast | Leave insert mode |
+
+### 🗺️ Where things are
+
+Under `~/.config/nvim/`:
+
+| File | What |
+| --- | --- |
+| `lua/options.lua` | Tabs, file types and general options |
+| `lua/mappings.lua` | Keys |
+| `lua/highlights.lua` | Which color each piece of code gets, and italics |
+| `lua/plugins/` | Plugins and their setup |
+| `lua/objc_indent.lua`, `after/indent/` | Indentation for Objective-C and Swift |
+| `lua/binary.lua`, `syntax/disasm.vim` | The view for binary files |
+| `after/queries/make/`, `after/syntax/make.vim` | Makefile colors |
 
 ## ✏️ Everyday use
 
@@ -218,7 +356,6 @@ The prefix is the default `Ctrl-b`.
 | 🧩 [jq](https://github.com/jqlang/jq) | — | Work with JSON |
 | 📊 [btop](https://github.com/aristocratos/btop) | `top` | Resource monitor |
 | 🐢 [Atuin](https://github.com/atuinsh/atuin) | shell history | Search history with `Ctrl-R` (stays local) |
-| ⭐ [Starship](https://starship.rs) | shell prompt | Minimal prompt: folder, git branch, `$` |
 | 🗂️ [yazi](https://github.com/sxyazi/yazi) | ranger | Terminal file manager (`y`) |
 | 🪟 [tmux](https://github.com/tmux/tmux) | — | Splits, windows and sessions that stay alive |
 | 👻 [Ghostty](https://ghostty.org) | iTerm2 | Terminal app |
@@ -233,7 +370,6 @@ The prefix is the default `Ctrl-b`.
 | Config | Lives at |
 | --- | --- |
 | 🐚 zsh | `~/.zshenv`, `~/.config/zsh/` |
-| ⭐ Starship | `~/.config/starship.toml` (`starship-ghostty.toml` in Ghostty) |
 | 🐢 Atuin | `~/.config/atuin/config.toml` |
 | 📝 Neovim | `~/.config/nvim/` |
 | 🪟 tmux | `~/.config/tmux/` |
