@@ -5,7 +5,7 @@ return {
   -- telescope
   {
     "nvim-telescope/telescope.nvim",
-    tag = "0.1.8", -- ou use branch = "0.1.x" para atualizações consistentes
+    tag = "v0.2.2", -- 0.1.x não funciona com o nvim-treesitter "main"
     dependencies = { "nvim-lua/plenary.nvim" },
     cmd = "Telescope", -- lazy-load ao executar o comando :Telescope
     opts = {
@@ -50,6 +50,8 @@ return {
   -- syntax highlight
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
     config = function()
       require "plugins.configs.treesitter"

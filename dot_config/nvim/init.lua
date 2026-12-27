@@ -4,6 +4,7 @@ vim.g.have_nerd_font = vim.env.NO_NERD_FONT == nil
 require "options"
 require "mappings"
 require "commands"
+require "binary"
 
 -- bootstrap plugins & lazy.nvim
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim" -- path where its going to be installed
@@ -31,8 +32,9 @@ require("lazy").setup(plugins, require "lazy_config")
 vim.opt.laststatus = 0
 vim.opt.cmdheight = 0
 
--- Use terminal colors
+-- Use terminal colors (One Dark Darker, set in Ghostty's themes)
 vim.opt.termguicolors = false
+require "highlights" -- before the color scheme loads
 vim.cmd.colorscheme("dim")
 
 -- Show padding before line numbers only when needed
