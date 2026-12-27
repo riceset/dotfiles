@@ -18,6 +18,15 @@ local languages = {
   "diff", "gitcommit", "git_rebase", "git_config", "gitignore",
 }
 
+-- Parsers go in this folder. Neovim ignores folders that are missing when it starts, so on a new
+-- machine create it and make Neovim look again
+local site = vim.fn.stdpath "data" .. "/site"
+if not vim.uv.fs_stat(site) then
+  vim.fn.mkdir(site, "p")
+  vim.opt.runtimepath:remove(site)
+  vim.opt.runtimepath:prepend(site)
+end
+
 if can_install then
   ts.install(languages)
 end
